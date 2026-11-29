@@ -59,9 +59,9 @@ function syncMenu() {
   // What the buttons will measure, like the variant line under a product title.
   $('bench-sub').textContent = `${bowl.rendererId || '…'} · ${bowl.fish.toLocaleString()} fish`;
   // While anything runs, the primary button becomes the way out.
-  runBtn.textContent = busy ? 'stop' : 'run 10s';
+  runBtn.textContent = busy ? '■ stop' : '▶ run 10s';
   runBtn.dataset.act = busy ? 'stop' : 'run';
-  runBtn.classList.toggle('primary', !busy);
+  runBtn.classList.toggle('go', !busy);
   runBtn.classList.toggle('stop', busy);
   rampBtn.disabled = busy;
 }
@@ -70,29 +70,43 @@ function syncMenu() {
 const spark = sparkEl.getContext('2d')!;
 
 const FRAME_SCALE_MS = 50; // grey/red bars: 0..50ms, linear
-const SIM_MIN_MS = 0.01; // aqua trace: 0.01..10ms, log scale, so microsecond sim costs still show
+const SIM_MIN_MS = 0.01; // green trace: 0.01..10ms, log scale, so microsecond sim costs still show
 const SIM_MAX_MS = 10;
 const SIM_SMOOTH = 8; // frames
+
+// The strip's colors are the page's tokens, read once and again when the theme flips (not per frame:
+// this page measures frame times). Refresh line and bars in the borders, dropped frames in stop, sim in go.
+const sparkColors = { refresh: '', bar: '', drop: '', sim: '' };
+function readSparkColors() {
+  const css = getComputedStyle(document.documentElement);
+  const v = (name: string) => css.getPropertyValue(name).trim();
+  sparkColors.refresh = v('--border-secondary');
+  sparkColors.bar = v('--border-primary');
+  sparkColors.drop = v('--stop');
+  sparkColors.sim = v('--go');
+}
+readSparkColors();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readSparkColors);
 
 function drawSpark() {
   const { width: w, height: h } = sparkEl;
   spark.clearRect(0, 0, w, h);
   const budget = bowl.refreshMs;
-  spark.fillStyle = '#2a2a2a';
+  spark.fillStyle = sparkColors.refresh;
   spark.fillRect(0, h - Math.min(h, Math.round((budget / FRAME_SCALE_MS) * h)), w, 1);
 
   const dts = bowl.live.ordered('dt');
   const x0 = w - dts.length;
   dts.forEach((dt, i) => {
     const bar = Math.max(1, Math.min(h, Math.round((dt / FRAME_SCALE_MS) * h)));
-    spark.fillStyle = dt > budget * 1.5 ? '#ff5a3c' : '#5a5a5a';
+    spark.fillStyle = dt > budget * 1.5 ? sparkColors.drop : sparkColors.bar;
     spark.fillRect(x0 + i, h - bar, 1, bar);
   });
 
   // Rolling mean over a few frames: single readings sit near the timer's resolution.
   const span = Math.log10(SIM_MAX_MS / SIM_MIN_MS);
   const sims = bowl.live.ordered('sim');
-  spark.fillStyle = '#19b3c4';
+  spark.fillStyle = sparkColors.sim;
   let sum = 0;
   sims.forEach((ms, i) => {
     sum += ms - (i >= SIM_SMOOTH ? sims[i - SIM_SMOOTH] : 0);

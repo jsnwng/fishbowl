@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <meta name="theme-color" content="#f2f1eb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0e13" media="(prefers-color-scheme: dark)" />
+    <!-- crossorigin: the site is cross-origin isolated (COEP require-corp), so the font css loads over CORS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" crossorigin />
     <title>fishbowl · renderers</title>
   </head>
   <body>
@@ -34,17 +40,17 @@
         <p>each column is one frame, newest on the right.</p>
         <p><span class="key grey"></span> frame time, 0–50ms. the faint line is one screen refresh (<span id="refresh-ms">…</span>).</p>
         <p><span class="key red"></span> a dropped frame: longer than 1.5× a refresh. this is what lag looks like.</p>
-        <p><span class="key aqua"></span> sim time: fish movement and the cursor flee logic. it's the same work under every renderer. log scale, 0.01–10ms, so tiny costs still show.</p>
-        <p>moving the cursor raises the aqua line a little. red only shows up when the whole frame runs late: add fish or switch to two.</p>
+        <p><span class="key green"></span> sim time: fish movement and the cursor flee logic. it's the same work under every renderer. log scale, 0.01–10ms, so tiny costs still show.</p>
+        <p>moving the cursor raises the green line a little. red only shows up when the whole frame runs late: add fish or switch to two.</p>
       </div>
 
 
       <!-- the bench: measuring it. boxed = a choice, filled = an action, plain text = secondary -->
       <section class="group bench" aria-labelledby="bench-title">
-        <h2 class="bench-title" id="bench-title">benchmark</h2>
+        <h2 class="bench-title" id="bench-title">Benchmark</h2>
         <p class="bench-sub" id="bench-sub"></p>
         <div class="bench-buttons">
-          <button type="button" class="btn primary" id="run-btn" data-act="run">run 10s</button>
+          <button type="button" class="btn go" id="run-btn" data-act="run">▶ run 10s</button>
           <button type="button" class="btn secondary" id="ramp-btn" data-act="ramp">ramp</button>
         </div>
         <p class="row">

@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <meta name="theme-color" content="#f2f1eb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0e13" media="(prefers-color-scheme: dark)" />
+    <!-- crossorigin: the site is cross-origin isolated (COEP require-corp), so the font css loads over CORS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" crossorigin />
     <title>fishbowl</title>
   </head>
   <body>
@@ -12,35 +18,42 @@
     <main class="story">
       <header class="story-head">
         <h1 class="title">fishbowl</h1>
+        <p class="intro">
+          I'm building a game in parts, to see what a model running in your browser can do in one. Each part answers
+          one question on the way. The last part is the game itself: you against a model.
+        </p>
         <nav class="subnav" data-root="" aria-label="parts"></nav>
       </header>
-
-      <p class="intro">
-        I'm building a game in parts, to see what a model running in your browser can do in one. Each part answers one
-        question on the way. The last part is the game itself: you against a model.
-      </p>
 
       <!-- one card per part: copy a block to add the next one -->
       <div class="pages">
         <a class="page-card" href="renderers/">
           <img src="story/renderers.png" width="320" height="180" alt="Pixel-art fish crowding an aquarium with seaweed, rocks and a treasure chest" />
-          <b><span class="part">pt.1</span> renderers</b>
-          <span>the same bowl drawn by six 2D renderers, pushed until the frame rate breaks.</span>
+          <div class="body">
+            <div class="top"><b>renderers</b><span class="part">pt.1</span></div>
+            <p>The same bowl drawn by six 2D renderers, pushed until the frame rate breaks.</p>
+          </div>
         </a>
         <a class="page-card" href="players/">
           <img src="story/players.png" width="320" height="180" alt="A pixel-art fisherman in a small boat reeling in a hooked fish" />
-          <b><span class="part">pt.2</span> players</b>
-          <span>a fishing game played by a heuristic, you, two baselines, and a small model I trained to copy the heuristic.</span>
+          <div class="body">
+            <div class="top"><b>players</b><span class="part">pt.2</span></div>
+            <p>A fishing game played by a heuristic, you, two baselines, and a small model I trained to copy the heuristic.</p>
+          </div>
         </a>
         <a class="page-card" href="chatter/">
           <img class="hi" src="story/chatter.png" width="320" height="180" alt="The pixel-art fisherman casting, with a speech bubble in the sky" />
-          <b><span class="part">pt.3</span> chatter</b>
-          <span>the fisherman streams, and the other players backseat in chat, written by a language model I trained.</span>
+          <div class="body">
+            <div class="top"><b>chatter</b><span class="part">pt.3</span></div>
+            <p>The fisherman streams, and the other players backseat in chat, written by a language model I trained.</p>
+          </div>
         </a>
         <a class="page-card" href="battle/">
           <img class="hi" src="story/battle.png" width="320" height="180" alt="Two pixel-art fishermen in boats on one bowl, with an NES-style scoreboard and the opponent talking" />
-          <b><span class="part">pt.4</span> battle</b>
-          <span>you against an AI in one bowl, for the same fish. pick the opponent; it talks back.</span>
+          <div class="body">
+            <div class="top"><b>battle</b><span class="part">pt.4</span></div>
+            <p>You against an AI in one bowl, for the same fish. Pick the opponent; it talks back.</p>
+          </div>
         </a>
       </div>
     </main>
