@@ -93,13 +93,44 @@ a:hover {
 .col {
   width: min(640px, 100% - 32px);
   margin: 0 auto;
-  padding: 72px 0 72px;
+  padding: 56px 0 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* the header: the bold lowercase title, then the parts as boxed tabs */
+/* the header, as on mugrack, the wav editor and tracer: an ink drawing, with the title and the parts beside it */
+.head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.head-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .head {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+  }
+  /* phones: whatever follows the title gets the full width, under the drawing */
+  .head-text {
+    display: contents;
+  }
+  .head-text > :not(.title) {
+    grid-column: 1 / -1;
+  }
+}
 .title {
   margin: 0;
   font-size: 28px;
@@ -110,12 +141,10 @@ a:hover {
   color: inherit;
 }
 
-/* the parts of the site, under the title: boxed tabs, the current one filled */
+/* the parts of the site, under the title: boxed tabs, two by two, the current one filled */
 .subnav {
-  margin-top: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
   gap: 8px;
   font-size: 14px;
   line-height: 20px;
@@ -124,6 +153,7 @@ a:hover {
 .subnav .tab {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 28px;
   padding: 0.16em 12px 0;
   border: 1px solid var(--border-primary);
@@ -149,7 +179,7 @@ a:hover {
 /* the bowl as a window: the status bar, the bowl, a toolbar on surface-primary */
 .window {
   width: 100%;
-  margin-top: 40px;
+  margin-top: 24px;
   background: var(--surface-secondary);
   border: 1px solid var(--border-secondary);
   box-shadow: var(--shadow-window);
@@ -556,24 +586,23 @@ a:hover {
 .story {
   width: min(720px, 100% - 32px);
   margin: 0 auto;
-  padding: 72px 0 96px;
+  padding: 56px 0 96px;
 }
-.story-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 40px;
-  text-align: center;
+.story .head {
+  margin-bottom: 32px;
 }
 .intro {
-  max-width: 34em;
-  margin: 16px auto 0;
+  max-width: 40em;
+  margin: 0;
   color: var(--text-secondary);
-  font-size: 18px;
-  line-height: 28px;
+  font-size: 14px;
+  line-height: 20px;
 }
-.story-head .subnav {
-  margin-top: 24px;
+/* the home page has the room for its tabs in one row */
+@media (min-width: 752px) {
+  .story .subnav {
+    grid-template-columns: repeat(4, max-content);
+  }
 }
 .pages {
   display: grid;
@@ -733,7 +762,7 @@ a.page-card:hover {
 }
 .stream {
   width: 100%;
-  margin-top: 40px;
+  margin-top: 24px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
   gap: 24px;
